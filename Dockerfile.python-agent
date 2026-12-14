@@ -1,0 +1,10 @@
+FROM jenkins/agent:latest-alpine-jdk21
+
+USER root
+RUN apk add --no-cache python3 py3-pip bash && \
+    python3 -m venv /opt/venv && \
+    chown -R jenkins:jenkins /opt/venv
+
+# Automatically put the virtual environment on PATH for all Jenkins steps
+ENV PATH="/opt/venv/bin:$PATH"
+USER jenkins
